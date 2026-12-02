@@ -68,7 +68,8 @@ def test_fruitnet_report_does_not_quote_the_thesis_tables():
 
 
 def test_thesis_quotation_file_keeps_its_citations():
-    text = Path("docs/original_thesis_results.md").read_text(encoding="utf-8")
+    root = Path(__file__).resolve().parents[1]
+    text = (root / "docs" / "original_thesis_results.md").read_text(encoding="utf-8")
     assert "as reported" in text.lower()
     assert "Table 4.17" in text
     assert "Table 4.18" in text
