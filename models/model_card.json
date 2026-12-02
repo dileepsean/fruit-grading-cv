@@ -1,0 +1,39 @@
+{
+  "label": "reimplementation on FruitNet",
+  "classifier": "ANN",
+  "feature_set": "combined",
+  "class_names": [
+    "good",
+    "bad"
+  ],
+  "positive_class": "bad",
+  "test": {
+    "tp": 1010,
+    "tn": 1762,
+    "fp": 122,
+    "fn": 149,
+    "support": 3043,
+    "support_good": 1884,
+    "support_bad": 1159,
+    "accuracy": 0.9109431482090042,
+    "sensitivity": 0.8714408973252804,
+    "specificity": 0.935244161358811,
+    "precision": 0.892226148409894,
+    "f1": 0.881711043212571,
+    "macro_f1": 0.9051506467709758,
+    "confusion_matrix": [
+      [
+        1762,
+        122
+      ],
+      [
+        149,
+        1010
+      ]
+    ],
+    "auc": 0.9697328577787792
+  },
+  "n_train": 13209,
+  "n_test": 3043,
+  "note": "Held-out FruitNet metrics for this file. Not a thesis result."
+}

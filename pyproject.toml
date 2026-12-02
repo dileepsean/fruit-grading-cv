@@ -1,0 +1,30 @@
+[project]
+name = "fruit-grading-cv"
+version = "1.0.0"
+description = "Python reimplementation of an ANGRAU computer-vision fruit grader, evaluated on FruitNet."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Dr. Y. Dileepsean" }]
+dependencies = [
+  "numpy==2.5.5",
+  "scikit-learn==1.9.1",
+  "opencv-python-headless==5.1.0.95",
+  "PyWavelets==1.8.0",
+  "matplotlib==3.11.2",
+  "Pillow==13.0.0",
+  "gradio==6.33.0",
+  "joblib==1.6.0",
+  "tqdm==4.70.1",
+  "requests==2.34.2",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[tool.setuptools.packages.find]
+include = ["fruitcv*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

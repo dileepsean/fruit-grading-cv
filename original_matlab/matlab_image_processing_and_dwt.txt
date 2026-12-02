@@ -1,0 +1,171 @@
+
+% figure(5),+
+
+% imshow(I2);
+
+end
+
+clear cam1;
+
+% ann;
+
+% system('s.exe');
+
+V Image Processing
+
+clc
+
+clear all
+
+close all
+
+imds = imageDatastore('C:\Matlab codes\Dileep\DEELIP\11',...
+
+'IncludeSubfolders',true,...
+
+'LabelSource','foldernames');
+
+[trainData,testdata1] = splitEachLabel(imds,0.5);
+
+numTrainImages = numel(trainData.Labels);
+
+% % % Feature extraction
+
+all= [];
+
+for ii=1:1
+
+ii
+
+a = readimage(trainData,ii);
+
+I2=a;
+
+m=size(I2,1);
+
+n=size(I2,2);
+
+%
+
+figure,imshow(a)
+
+title('input')
+
+% % Median filtering
+
+b(:,:,1)=medfilt2(a(:,:,1),[3 3])
+
+b(:,:,2)=medfilt2(a(:,:,2),[3 3])
+
+b(:,:,3)=medfilt2(a(:,:,3),[3 3])
+
+%
+
+figure,imshow(b)
+
+title('Median filtered ')
+
+% % segmentation
+
+c=a(:,:,1)>100
+
+c=imfill(c,'holes');
+
+figure,imshow(c)
+
+d(:,:,1)=immultiply(a(:,:,1),c);
+
+d(:,:,2)=immultiply(a(:,:,2),c);
+
+d(:,:,3)=immultiply(a(:,:,3),c);
+
+%
+
+figure,imshow(d)
+
+title('Segmeneted')
+
+% % feature extraction
+
+[A H V D]=dwt2(d,'db1');
+
+[C,S] = wavedec2(d,2,'sym4');
+
+[Ea,Eh,Ev,Ed] = wenergy2(C,S)
+
+s1=std2(A);
+
+s2=std2(H);
+
+s3=std2(V);
+
+s4=std2(D);
+
+feat=[Ea Eh Ev Ed s1 s2 s3 s4]
+
+all=[all;feat]
+
+end
+
+xlswrite('out.xlsx',all)
+
+B Classifiers
+
+I KNN Classifier
+
+load fruit.mat
+
+load ftype.mat
+
+data1=strcat(s2,'_',ftype1,'_Dataset');
+
+data2=strcat(s2,'_',ftype2,'_Dataset');
+
+no_of_datasetG=20;%5370;
+
+no_of_datasetR=20;
+
+fid=fopen('tr1.txt','wt');
+
+fclose(fid);
+
+fid=fopen('tr2.txt','wt');
+
+fclose(fid);
+
+p=1;
+
+q=2;
+
+for i=1:1:no_of_datasetG
+
+fid=fopen('tr1.txt','a+');
+
+fprintf(fid,'%d ',p);
+
+fclose(fid);
+
+end
+
+for i=1:1:no_of_datasetR
+
+fid=fopen('tr2.txt','a+');
+
+fprintf(fid,'%d ',q);
+
+fclose(fid);
+
+end
+
+tr1=load('tr1.txt');
+
+tr2=load('tr2.txt');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+cd (data1)
+
+fid=fopen('FG.txt','wt');
+
+fclose(fid);
+
