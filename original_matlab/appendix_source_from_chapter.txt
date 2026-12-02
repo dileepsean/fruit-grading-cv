@@ -1,0 +1,1381 @@
+APPENDICIES
+
+A
+
+I Arduino Programme source code
+
+#include <LiquidCrystal.h>
+
+int a0,a6;
+
+char aa;
+
+void inita();
+
+LiquidCrystal lcd(12, 11, 2, 3, 4, 5);
+
+void setup() {
+
+lcd.begin(16, 2);
+
+Serial.begin(9600);
+
+lcd.print("welcome");
+
+pinMode(2, OUTPUT);
+
+pinMode(3, OUTPUT);
+
+pinMode(8, OUTPUT);
+
+pinMode(9, OUTPUT);
+
+pinMode(10, OUTPUT);
+
+}
+
+void loop()
+
+{
+
+a0 = analogRead(0);
+
+a6 = analogRead(5);
+
+if(Serial.available() )
+
+{
+
+aa = Serial.read();
+
+}
+
+if(a0>800)
+
+{
+
+digitalWrite(8,HIGH); //Door open
+
+}
+
+if(a6>1010)
+
+{
+
+digitalWrite(8,LOW); //Door close
+
+}
+
+if(aa=='r')
+
+{
+
+digitalWrite(9,HIGH);  //Rotate Fruit
+
+delay(500);
+
+digitalWrite(9,LOW);
+
+delay(100);inita();
+
+}
+
+if(aa=='s')  //Stop All
+
+{
+
+digitalWrite(8,LOW);
+
+digitalWrite(2,LOW);
+
+digitalWrite(3,LOW); delay(100);
+
+digitalWrite(10,HIGH);
+
+}
+
+if(aa=='p')
+
+{
+
+digitalWrite(2,HIGH);digitalWrite(3,LOW);  //Rotate Fruit
+
+delay(1000);
+
+digitalWrite(2,LOW);
+
+delay(100);
+
+}
+
+if(aa=='q')
+
+{
+
+digitalWrite(3,HIGH);digitalWrite(2,LOW);  //Rotate Fruit
+
+delay(1000);
+
+digitalWrite(3,LOW);
+
+delay(100);
+
+}
+
+}
+
+void inita()
+
+{
+
+digitalWrite(8,LOW);
+
+digitalWrite(2,LOW);
+
+digitalWrite(3,LOW); delay(100);
+
+}
+
+II PIC Microcontroller Programme source code
+
+Step 1:  Start
+
+Step 2: Configure PortB, PortC and PortD as Output Ports.
+
+Step 3: Initialize LCD to PortD
+
+Step 4: Read and Assign adc values to adc_rd0,adc_rd2
+
+Step 5: Display the values on LCD.
+
+Step 6: Check whether the adc_rd0 is greater than 1005
+
+Step 7: If the Condition is true,then Clear the LCD and display the message “GOOD”.Rotate both the pulley Motors anti-clockwise
+
+Step 8: Check whether the adc_rd2 is greater than 1005
+
+Step 9: If the Condition is true,then Clear the LCD and display the message “BAD”.Rotate both the pulley Motors anti-clockwise
+
+Step 10: Clear the LCD Display
+
+Step 9: Stop
+
+III Cam setting
+
+close all
+
+clear all
+
+clc
+
+% % cd ..
+
+webcamlist
+
+cam1 = webcam(1);
+
+% cam1.Resolution = '352x288';
+
+preview(cam1);
+
+pause(10);
+
+closePreview(cam1);
+
+clear cam1;
+
+IV Cam main programme
+
+close all
+
+clear all
+
+clc
+
+% % cd
+
+webcamlist
+
+cam1 = webcam(1);
+
+% cam1.Resolution = '352x288';
+
+preview(cam1);
+
+pause(1);
+
+% % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%55
+
+img1 = snapshot(cam1);
+
+imwrite(img1,'full1.jpg');
+
+pause(1);
+
+rotate;
+
+pause(1);
+
+% % % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5
+
+img2 = snapshot(cam1);
+
+imwrite(img2,'full2.jpg');
+
+pause(1);
+
+rotate;
+
+pause(1);
+
+% % % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%555
+
+img3 = snapshot(cam1);
+
+imwrite(img3,'full3.jpg');
+
+pause(1);
+
+rotate;
+
+pause(1);
+
+% % % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%555
+
+img4 = snapshot(cam1);
+
+imwrite(img4,'full4.jpg');
+
+pause(1);
+
+rotate;
+
+pause(1);
+
+% % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%555
+
+img5 = snapshot(cam1);
+
+imwrite(img5,'full5.jpg');
+
+pause(1);
+
+rotate;
+
+pause(1);
+
+% % % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%555
+
+img6 = snapshot(cam1);
+
+imwrite(img6,'full6.jpg');
+
+pause(1);
+
+rotate;
+
+pause(1);
+
+% % % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%555
+
+img7 = snapshot(cam1);
+
+imwrite(img7,'full7.jpg');
+
+pause(1);
+
+rotate;
+
+pause(1);
+
+% % % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%555
+
+img8 = snapshot(cam1);
+
+imwrite(img8,'full8.jpg');
+
+pause(1);
+
+rotate;
+
+pause(1);
+
+% % % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%555
+
+img9 = snapshot(cam1);
+
+imwrite(img9,'full9.jpg');
+
+pause(1);
+
+rotate;
+
+pause(1);
+
+% % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%555
+
+img10 = snapshot(cam1);
+
+imwrite(img8,'full10.jpg');
+
+pause(1);
+
+rotate;
+
+pause(1);
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%555
+
+closePreview(cam1);
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%555
+
+name=strcat('full',num2str(i),'.jpg');
+
+savename=strcat('test',num2str(i),'.jpg');
+
+I=imread(name);
+
+% I2 = imcrop(I,[L T R B]);
+
+% I2 = imcrop(I,[260 290 190 300]);
+
+% I2 = imcrop(I,[280 320 150 120]);
+
+% I2 = imcrop(I,[320 350 120 120]);
+
+I2 = imcrop(I,[230 250 170 180]);
+
+imwrite(I2,savename);
+
+% figure(5),+
+
+% imshow(I2);
+
+end
+
+clear cam1;
+
+% ann;
+
+% system('s.exe');
+
+V Image Processing
+
+clc
+
+clear all
+
+close all
+
+imds = imageDatastore('C:\Matlab codes\Dileep\DEELIP\11',...
+
+'IncludeSubfolders',true,...
+
+'LabelSource','foldernames');
+
+[trainData,testdata1] = splitEachLabel(imds,0.5);
+
+numTrainImages = numel(trainData.Labels);
+
+% % % Feature extraction
+
+all= [];
+
+for ii=1:1
+
+ii
+
+a = readimage(trainData,ii);
+
+I2=a;
+
+m=size(I2,1);
+
+n=size(I2,2);
+
+%
+
+figure,imshow(a)
+
+title('input')
+
+% % Median filtering
+
+b(:,:,1)=medfilt2(a(:,:,1),[3 3])
+
+b(:,:,2)=medfilt2(a(:,:,2),[3 3])
+
+b(:,:,3)=medfilt2(a(:,:,3),[3 3])
+
+%
+
+figure,imshow(b)
+
+title('Median filtered ')
+
+% % segmentation
+
+c=a(:,:,1)>100
+
+c=imfill(c,'holes');
+
+figure,imshow(c)
+
+d(:,:,1)=immultiply(a(:,:,1),c);
+
+d(:,:,2)=immultiply(a(:,:,2),c);
+
+d(:,:,3)=immultiply(a(:,:,3),c);
+
+%
+
+figure,imshow(d)
+
+title('Segmeneted')
+
+% % feature extraction
+
+[A H V D]=dwt2(d,'db1');
+
+[C,S] = wavedec2(d,2,'sym4');
+
+[Ea,Eh,Ev,Ed] = wenergy2(C,S)
+
+s1=std2(A);
+
+s2=std2(H);
+
+s3=std2(V);
+
+s4=std2(D);
+
+feat=[Ea Eh Ev Ed s1 s2 s3 s4]
+
+all=[all;feat]
+
+end
+
+xlswrite('out.xlsx',all)
+
+B Classifiers
+
+I KNN Classifier
+
+load fruit.mat
+
+load ftype.mat
+
+data1=strcat(s2,'_',ftype1,'_Dataset');
+
+data2=strcat(s2,'_',ftype2,'_Dataset');
+
+no_of_datasetG=20;%5370;
+
+no_of_datasetR=20;
+
+fid=fopen('tr1.txt','wt');
+
+fclose(fid);
+
+fid=fopen('tr2.txt','wt');
+
+fclose(fid);
+
+p=1;
+
+q=2;
+
+for i=1:1:no_of_datasetG
+
+fid=fopen('tr1.txt','a+');
+
+fprintf(fid,'%d ',p);
+
+fclose(fid);
+
+end
+
+for i=1:1:no_of_datasetR
+
+fid=fopen('tr2.txt','a+');
+
+fprintf(fid,'%d ',q);
+
+fclose(fid);
+
+end
+
+tr1=load('tr1.txt');
+
+tr2=load('tr2.txt');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+cd (data1)
+
+fid=fopen('FG.txt','wt');
+
+fclose(fid);
+
+for i=1:1:no_of_datasetG
+
+s1=strcat('G (',num2str(i),').jpg')
+
+I=imread(s1);
+
+% [fV,hogV] = extractHOGFeatures(rgb2gray(I));
+
+[C,S] = wavedec2(I,2,'sym4');
+
+[Ea,Eh,fV,Ed] = wenergy2(C,S);
+
+FG=mean(fV);
+
+fid=fopen('FG.txt','a+');
+
+fprintf(fid,'%f ',FG);
+
+fclose(fid);
+
+end
+
+g=load('FG.txt');
+
+cd ..
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+cd (data2)
+
+fid=fopen('FR.txt','wt');
+
+fclose(fid);
+
+for i=1:1:no_of_datasetR
+
+s1=strcat('K (',num2str(i),').jpg')
+
+I=imread(s1);
+
+% [fV,hogV] = extractHOGFeatures(rgb2gray(I));
+
+[C,S] = wavedec2(I,2,'sym4');
+
+[Ea,Eh,fV,Ed] = wenergy2(C,S);
+
+FR=mean(fV);
+
+fid=fopen('FR.txt','a+');
+
+fprintf(fid,'%f ',FR);
+
+fclose(fid);
+
+end
+
+r=load('FR.txt');
+
+cd ..
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+
+disp('Over');
+
+input=[g r];
+
+target=[tr1 tr2];
+
+%%%%%%%%%%%%%%%%%%%%%5%%%%%%%%%555
+
+% cd ANN
+
+% ann_process(input,target);
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%5%%%
+
+% x=input;
+
+% y=target;
+
+% cd 'SVM'
+
+% svm_classification(x',y');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'Forest'
+
+% random_forests_process(X',Y',1,'classification');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+X=input;
+
+Y=target;
+
+cd 'KNN'
+
+knn_main(X',Y');
+
+%%%%%%%%%%%%%%%%%%%%%%%555%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'DECISION_tree'
+
+% DECISION_tree_main(X',Y');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'Forest_old'
+
+% random_forests_alg(X',Y');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+II SVM Classifier
+
+load fruit.mat
+
+load ftype.mat
+
+data1=strcat(s2,'_',ftype1,'_Dataset');
+
+data2=strcat(s2,'_',ftype2,'_Dataset');
+
+no_of_datasetG=1420;%5370;
+
+no_of_datasetR=1220;
+
+fid=fopen('tr1.txt','wt');
+
+fclose(fid);
+
+fid=fopen('tr2.txt','wt');
+
+fclose(fid);
+
+p=1;
+
+q=2;
+
+for i=1:1:no_of_datasetG
+
+fid=fopen('tr1.txt','a+');
+
+fprintf(fid,'%d ',p);
+
+fclose(fid);
+
+end
+
+for i=1:1:no_of_datasetR
+
+fid=fopen('tr2.txt','a+');
+
+fprintf(fid,'%d ',q);
+
+fclose(fid);
+
+end
+
+tr1=load('tr1.txt');
+
+tr2=load('tr2.txt');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+cd (data1)
+
+fid=fopen('FG.txt','wt');
+
+fclose(fid);
+
+for i=1:1:no_of_datasetG
+
+s1=strcat('G (',num2str(i),').jpg')
+
+I=imread(s1);
+
+% [fV,hogV] = extractHOGFeatures(rgb2gray(I));
+
+[C,S] = wavedec2(I,2,'sym4');
+
+[Ea,Eh,fV,Ed] = wenergy2(C,S);
+
+FG=mean(fV);
+
+fid=fopen('FG.txt','a+');
+
+fprintf(fid,'%f ',FG);
+
+fclose(fid);
+
+end
+
+g=load('FG.txt');
+
+cd ..
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+cd (data2)
+
+fid=fopen('FR.txt','wt');
+
+fclose(fid);
+
+for i=1:1:no_of_datasetR
+
+s1=strcat('K (',num2str(i),').jpg')
+
+I=imread(s1);
+
+% [fV,hogV] = extractHOGFeatures(rgb2gray(I));
+
+[C,S] = wavedec2(I,2,'sym4');
+
+[Ea,Eh,fV,Ed] = wenergy2(C,S);
+
+FR=mean(fV);
+
+fid=fopen('FR.txt','a+');
+
+fprintf(fid,'%f ',FR);
+
+fclose(fid);
+
+end
+
+r=load('FR.txt');
+
+cd ..
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+disp('Over');
+
+input=[g r];
+
+target=[tr1 tr2];
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5%%%%%%%%%555
+
+% cd ANN
+
+% ann_process(input,target);
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%5%%%
+
+x=input;
+
+y=target;
+
+cd 'SVM'
+
+svm_classification(x',y');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'Forest'
+
+% random_forests_process(X',Y',1,'classification');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'KNN'
+
+% knn_main(X',Y');
+
+%%%%%%%%%%%%%%%%%%%%%%%555%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'DECISION_tree'
+
+% DECISION_tree_main(X',Y');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'Forest_old'
+
+% random_forests_alg(X',Y');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+III Random forest
+
+load fruit.mat
+
+load ftype.mat
+
+data1=strcat(s2,'_',ftype1,'_Dataset');
+
+data2=strcat(s2,'_',ftype2,'_Dataset');
+
+no_of_datasetG=1420;%5370;
+
+no_of_datasetR=1220;
+
+fid=fopen('tr1.txt','wt');
+
+fclose(fid);
+
+fid=fopen('tr2.txt','wt');
+
+fclose(fid);
+
+p=1;
+
+q=2;
+
+for i=1:1:no_of_datasetG
+
+fid=fopen('tr1.txt','a+');
+
+fprintf(fid,'%d ',p);
+
+fclose(fid);
+
+end
+
+for i=1:1:no_of_datasetR
+
+fid=fopen('tr2.txt','a+');
+
+fprintf(fid,'%d ',q);
+
+fclose(fid);
+
+end
+
+tr1=load('tr1.txt');
+
+tr2=load('tr2.txt');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+cd (data1)
+
+fid=fopen('FG.txt','wt');
+
+fclose(fid);
+
+for i=1:1:no_of_datasetG
+
+s1=strcat('G (',num2str(i),').jpg')
+
+I=imread(s1);
+
+% [fV,hogV] = extractHOGFeatures(rgb2gray(I));
+
+[C,S] = wavedec2(I,2,'sym4');
+
+[Ea,Eh,fV,Ed] = wenergy2(C,S);
+
+FG=mean(fV);
+
+fid=fopen('FG.txt','a+');
+
+fprintf(fid,'%f ',FG);
+
+fclose(fid);
+
+end
+
+g=load('FG.txt');
+
+cd ..
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+cd (data2)
+
+fid=fopen('FR.txt','wt');
+
+fclose(fid);
+
+for i=1:1:no_of_datasetR
+
+s1=strcat('K (',num2str(i),').jpg')
+
+I=imread(s1);
+
+% [fV,hogV] = extractHOGFeatures(rgb2gray(I));
+
+[C,S] = wavedec2(I,2,'sym4');
+
+[Ea,Eh,fV,Ed] = wenergy2(C,S);
+
+FR=mean(fV);
+
+fid=fopen('FR.txt','a+');
+
+fprintf(fid,'%f ',FR);
+
+fclose(fid);
+
+end
+
+r=load('FR.txt');
+
+cd ..
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+disp('Over');
+
+input=[g r];
+
+target=[tr1 tr2];
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5%%%%%%%%%555
+
+cd ANN
+
+ann_process(input,target);
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%5%%%
+
+% x=input;
+
+% y=target;
+
+% cd 'SVM'
+
+% svm_classification(x',y');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'Forest'
+
+% random_forests_process(X',Y',1,'classification');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'KNN'
+
+% knn_main(X',Y');
+
+%%%%%%%%%%%%%%%%%%%%%%%555%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'DECISION_tree'
+
+% DECISION_tree_main(X',Y');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'Forest_old'
+
+% random_forests_alg(X',Y');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+IV Decision Tree
+
+load fruit.mat
+
+load ftype.mat
+
+data1=strcat(s2,'_',ftype1,'_Dataset');
+
+data2=strcat(s2,'_',ftype2,'_Dataset');
+
+no_of_datasetG=1420;%5370;
+
+no_of_datasetR=1220;
+
+fid=fopen('tr1.txt','wt');
+
+fclose(fid);
+
+fid=fopen('tr2.txt','wt');
+
+fclose(fid);
+
+p=1;
+
+q=2;
+
+for i=1:1:no_of_datasetG
+
+fid=fopen('tr1.txt','a+');
+
+fprintf(fid,'%d ',p);
+
+fclose(fid);
+
+end
+
+for i=1:1:no_of_datasetR
+
+fid=fopen('tr2.txt','a+');
+
+fprintf(fid,'%d ',q);
+
+fclose(fid);
+
+end
+
+tr1=load('tr1.txt');
+
+tr2=load('tr2.txt');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+cd (data1)
+
+fid=fopen('FG.txt','wt');
+
+fclose(fid);
+
+for i=1:1:no_of_datasetG
+
+s1=strcat('G (',num2str(i),').jpg')
+
+I=imread(s1);
+
+% [fV,hogV] = extractHOGFeatures(rgb2gray(I));
+
+[C,S] = wavedec2(I,2,'sym4');
+
+[Ea,Eh,fV,Ed] = wenergy2(C,S);
+
+FG=mean(fV);
+
+fid=fopen('FG.txt','a+');
+
+fprintf(fid,'%f ',FG);
+
+fclose(fid);
+
+end
+
+g=load('FG.txt');
+
+cd ..
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+cd (data2)
+
+fid=fopen('FR.txt','wt');
+
+fclose(fid);
+
+for i=1:1:no_of_datasetR
+
+s1=strcat('K (',num2str(i),').jpg')
+
+I=imread(s1);
+
+% [fV,hogV] = extractHOGFeatures(rgb2gray(I));
+
+[C,S] = wavedec2(I,2,'sym4');
+
+[Ea,Eh,fV,Ed] = wenergy2(C,S);
+
+FR=mean(fV);
+
+fid=fopen('FR.txt','a+');
+
+fprintf(fid,'%f ',FR);
+
+fclose(fid);
+
+end
+
+r=load('FR.txt');
+
+cd ..
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+disp('Over');
+
+input=[g r];
+
+target=[tr1 tr2];
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5%%%%%%%%%555
+
+cd ANN
+
+ann_process(input,target);
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%5%%%
+
+% x=input;
+
+% y=target;
+
+% cd 'SVM'
+
+% svm_classification(x',y');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'Forest'
+
+% random_forests_process(X',Y',1,'classification');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'KNN'
+
+% knn_main(X',Y');
+
+%%%%%%%%%%%%%%%%%%%%%%%555%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'DECISION_tree'
+
+% DECISION_tree_main(X',Y');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'Forest_old'
+
+% random_forests_alg(X',Y');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+V ANN
+
+load fruit.mat
+
+load ftype.mat
+
+data1=strcat(s2,'_',ftype1,'_Dataset');
+
+data2=strcat(s2,'_',ftype2,'_Dataset');
+
+no_of_datasetG=1420;%5370;
+
+no_of_datasetR=1220;
+
+fid=fopen('tr1.txt','wt');
+
+fclose(fid);
+
+fid=fopen('tr2.txt','wt');
+
+fclose(fid);
+
+p=1;
+
+q=2;
+
+for i=1:1:no_of_datasetG
+
+fid=fopen('tr1.txt','a+');
+
+fprintf(fid,'%d ',p);
+
+fclose(fid);
+
+end
+
+for i=1:1:no_of_datasetR
+
+fid=fopen('tr2.txt','a+');
+
+fprintf(fid,'%d ',q);
+
+fclose(fid);
+
+end
+
+tr1=load('tr1.txt');
+
+tr2=load('tr2.txt');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+cd (data1)
+
+fid=fopen('FG.txt','wt');
+
+fclose(fid);
+
+for i=1:1:no_of_datasetG
+
+s1=strcat('G (',num2str(i),').jpg')
+
+I=imread(s1);
+
+% [fV,hogV] = extractHOGFeatures(rgb2gray(I));
+
+[C,S] = wavedec2(I,2,'sym4');
+
+[Ea,Eh,fV,Ed] = wenergy2(C,S);
+
+FG=mean(fV);
+
+fid=fopen('FG.txt','a+');
+
+fprintf(fid,'%f ',FG);
+
+fclose(fid);
+
+end
+
+g=load('FG.txt');
+
+cd ..
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+cd (data2)
+
+fid=fopen('FR.txt','wt');
+
+fclose(fid);
+
+for i=1:1:no_of_datasetR
+
+s1=strcat('K (',num2str(i),').jpg')
+
+I=imread(s1);
+
+% [fV,hogV] = extractHOGFeatures(rgb2gray(I));
+
+[C,S] = wavedec2(I,2,'sym4');
+
+[Ea,Eh,fV,Ed] = wenergy2(C,S);
+
+FR=mean(fV);
+
+fid=fopen('FR.txt','a+');
+
+fprintf(fid,'%f ',FR);
+
+fclose(fid);
+
+end
+
+r=load('FR.txt');
+
+cd ..
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+disp('Over');
+
+input=[g r];
+
+target=[tr1 tr2];
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5%%%%%%%%%555
+
+cd ANN
+
+ann_process(input,target);
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%5%%%
+
+% x=input;
+
+% y=target;
+
+% cd 'SVM'
+
+% svm_classification(x',y');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'Forest'
+
+% random_forests_process(X',Y',1,'classification');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'KNN'
+
+% knn_main(X',Y');
+
+%%%%%%%%%%%%%%%%%%%%%%%555%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'DECISION_tree'
+
+% DECISION_tree_main(X',Y');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'Forest_old'
+
+% random_forests_alg(X',Y');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%

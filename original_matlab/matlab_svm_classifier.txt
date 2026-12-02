@@ -1,0 +1,154 @@
+II SVM Classifier
+
+load fruit.mat
+
+load ftype.mat
+
+data1=strcat(s2,'_',ftype1,'_Dataset');
+
+data2=strcat(s2,'_',ftype2,'_Dataset');
+
+no_of_datasetG=1420;%5370;
+
+no_of_datasetR=1220;
+
+fid=fopen('tr1.txt','wt');
+
+fclose(fid);
+
+fid=fopen('tr2.txt','wt');
+
+fclose(fid);
+
+p=1;
+
+q=2;
+
+for i=1:1:no_of_datasetG
+
+fid=fopen('tr1.txt','a+');
+
+fprintf(fid,'%d ',p);
+
+fclose(fid);
+
+end
+
+for i=1:1:no_of_datasetR
+
+fid=fopen('tr2.txt','a+');
+
+fprintf(fid,'%d ',q);
+
+fclose(fid);
+
+end
+
+tr1=load('tr1.txt');
+
+tr2=load('tr2.txt');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+cd (data1)
+
+fid=fopen('FG.txt','wt');
+
+fclose(fid);
+
+for i=1:1:no_of_datasetG
+
+s1=strcat('G (',num2str(i),').jpg')
+
+I=imread(s1);
+
+% [fV,hogV] = extractHOGFeatures(rgb2gray(I));
+
+[C,S] = wavedec2(I,2,'sym4');
+
+[Ea,Eh,fV,Ed] = wenergy2(C,S);
+
+FG=mean(fV);
+
+fid=fopen('FG.txt','a+');
+
+fprintf(fid,'%f ',FG);
+
+fclose(fid);
+
+end
+
+g=load('FG.txt');
+
+cd ..
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+cd (data2)
+
+fid=fopen('FR.txt','wt');
+
+fclose(fid);
+
+for i=1:1:no_of_datasetR
+
+s1=strcat('K (',num2str(i),').jpg')
+
+I=imread(s1);
+
+% [fV,hogV] = extractHOGFeatures(rgb2gray(I));
+
+[C,S] = wavedec2(I,2,'sym4');
+
+[Ea,Eh,fV,Ed] = wenergy2(C,S);
+
+FR=mean(fV);
+
+fid=fopen('FR.txt','a+');
+
+fprintf(fid,'%f ',FR);
+
+fclose(fid);
+
+end
+
+r=load('FR.txt');
+
+cd ..
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+disp('Over');
+
+input=[g r];
+
+target=[tr1 tr2];
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5%%%%%%%%%555
+
+% cd ANN
+
+% ann_process(input,target);
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%5%%%
+
+x=input;
+
+y=target;
+
+cd 'SVM'
+
+svm_classification(x',y');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% X=input;
+
+% Y=target;
+
+% cd 'Forest'
+
+% random_forests_process(X',Y',1,'classification');
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+

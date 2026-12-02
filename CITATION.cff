@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+title: "Fruit grading computer vision: a Python reimplementation"
+message: "If you use this software, cite the thesis and the FruitNet dataset as well."
+type: software
+authors:
+  - family-names: Dileepsean
+    given-names: Y.
+    name-particle: ""
+    affiliation: "Acharya N.G. Ranga Agricultural University"
+license: MIT
+repository-code: "https://github.com/dileepsean/fruit-grading-cv"
+abstract: >-
+  Python reimplementation of the computer-vision fruit grader from
+  Y. Dileepsean's 2022 ANGRAU Ph.D. thesis. Wavelet energy and variance
+  features, with SVM, KNN, random forest, decision tree, and an MLP,
+  evaluated on the public FruitNet dataset. Thesis accuracies are quoted
+  separately and are not the numbers produced by this code.
+references:
+  - type: thesis
+    title: "Development of Computer Vision Classification System for Fruits"
+    authors:
+      - family-names: Dileepsean
+        given-names: Y.
+    year: 2022
+    institution: "Acharya N.G. Ranga Agricultural University"
+  - type: article
+    title: "Development of Computer Vision System for Fruits"
+    authors:
+      - family-names: Sean
+        given-names: Y. D.
+      - family-names: Smith
+        given-names: D. D.
+      - family-names: Bitra
+        given-names: V. S. P.
+      - family-names: Bera
+        given-names: V.
+      - family-names: Umar
+        given-names: S. N.
+    year: 2021
+    doi: "10.9734/cjast/2021/v40i3631576"
+    journal: "Current Journal of Applied Science and Technology"
+    volume: 40
+    issue: 36
+    start: 1
+    end: 11
+  - type: dataset
+    title: "FruitNet: Indian fruits image dataset with quality"
+    authors:
+      - family-names: Meshram
+        given-names: Vishal
+      - family-names: Patil
+        given-names: Kailas
+    year: 2022
+    doi: "10.17632/b6fftwbr2v.3"
+    license: "CC-BY-4.0"

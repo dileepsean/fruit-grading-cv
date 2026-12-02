@@ -1,0 +1,19 @@
+# Dataset stays local. Do not commit FruitNet images or the archive.
+/data/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+.venv/
+venv/
+
+# App / training scratch
+.gradio/
+results/features_cache.npz
+*.log
+
+# OS
+.DS_Store
